@@ -1,0 +1,50 @@
+/**
+ * teachers.model.js
+ *
+ * This file contains PostgreSQL schema and queries for the teachers table.
+ * And handle database operations related to teachers profiles only.
+ *
+ * This table stores teacher related data. Common user data like name, email
+ * and role are stored in the users table.
+ *
+ * Relations:
+ * users.id -> teachers.user_id
+ *
+ * SEE ALSO: users.model.js & students.model.js
+ */
+const pool = require("../config/db.config.js");
+
+const TABLE = "teachers"
+const TABLE_USERS = "users"
+
+/**
+ * Creates teachers table.
+ *
+ * Each teachers table is linked to exactly one user account using user_id.
+ */
+async function create_teachers_profile() {
+  const query = `
+    CREATE TABLE IF NOT EXISTS ${TABLE} (
+      id              SERIAL PRIMARY KEY,
+      user_id         INT NOT NULL UNIQUE
+                      REFERENCES ${TABLE_USERS}(id) ON DELETE CASCADE,
+      department      TEXT,
+      hire_date       DATE,
+      specializatoin  TEXT,
+      created_at      TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+    )
+  `;
+
+
+  try {
+    await pool.query(query);
+    console.log(`[INFO] table ${TABLE} created successfully`)
+  }
+  catch (err) {
+    console.error(`[ERROR] create_${TABLE}_profile`, err.message);
+  }
+}
+
+module.exports = {
+  create_teachers_profile,
+};
