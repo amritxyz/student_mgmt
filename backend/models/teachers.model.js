@@ -53,8 +53,8 @@ async function insert_teacher(client, user_id, department, hire_date, specializa
   return rows[0];
 }
 
-async function get_all_teachers(client) {
-  const { rows } = await client.query(`
+async function get_all_teachers() {
+  const { rows } = await pool.query(`
     SELECT id, user_id, department, hire_date, specialization, created_at
     FROM ${TABLE}
     `);

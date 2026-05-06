@@ -22,12 +22,12 @@ const TABLE = "users"
 async function create_users_profile() {
   const query = `
     CREATE TABLE IF NOT EXISTS ${TABLE} (
-      id         SERIAL PRIMARY KEY,
-      role       TEXT NOT NULL CHECK (role IN ('teacher', 'student')),
-      user_name  TEXT NOT NULL,
-      email      TEXT NOT NULL UNIQUE,
-      password   TEXT NOT NULL,
-      created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+      id              SERIAL PRIMARY KEY,
+      role            TEXT NOT NULL CHECK (role IN ('teacher', 'student')),
+      user_name       TEXT NOT NULL,
+      email           TEXT NOT NULL UNIQUE,
+      password_hash   TEXT NOT NULL,
+      created_at      TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
     )
   `;
 
@@ -43,7 +43,7 @@ async function create_users_profile() {
 
 async function insert_user(client, role, user_name, email, password_hash) {
   const { rows } = await client.query(`
-      INSERT INTO ${TABLE} (role, user_name, email, password)
+      INSERT INTO ${TABLE} (role, user_name, email, password_hash)
       VALUES ($1, $2, $3, $4)
       RETURNING id, role
     `, [role, user_name, email, password_hash]);
