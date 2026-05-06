@@ -30,7 +30,7 @@ async function create_teachers_profile() {
                       REFERENCES ${TABLE_USERS}(id) ON DELETE CASCADE,
       department      TEXT,
       hire_date       DATE,
-      specializatoin  TEXT,
+      specialization  TEXT,
       created_at      TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
     )
   `;
@@ -45,6 +45,25 @@ async function create_teachers_profile() {
   }
 }
 
+async function insert_teacher(client, user_id, department, hire_date, specialization) {
+  const { rows } = await client.query(`
+    INSERT INTO ${TABLE} (user_id, department, hire_date, specialization)
+    VALUES ($1, $2, $3, $4)
+    `, [user_id, department, hire_date, specialization]);
+  return rows[0];
+}
+
+async function get_all_teachers(client) {
+  const { rows } = await client.query(`
+    SELECT id, user_id, department, hire_date, specialization, created_at
+    FROM ${TABLE}
+    `);
+
+  return rows;
+}
+
 module.exports = {
   create_teachers_profile,
+  insert_teacher,
+  get_all_teachers
 };

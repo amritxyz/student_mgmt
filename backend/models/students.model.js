@@ -43,6 +43,17 @@ async function create_students_profile() {
   }
 }
 
+async function insert_student(client, user_id) {
+  const { rows } = await client.query(`
+      INSERT INTO ${TABLE} (user_id)
+      VALUES ($1)
+      RETURNING id
+    `, [user_id]);
+
+  return rows[0];
+}
+
 module.exports = {
   create_students_profile,
+  insert_student
 };

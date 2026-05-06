@@ -41,24 +41,26 @@ async function create_users_profile() {
   }
 }
 
-async function create_new_user(role, user_name, email, password) {
-  const query = `
-    INSERT INTO ${TABLE} (role, user_name, email, password)
-    VALUE ($1, $2, $3, $4)
-    RETURNING role, user_name, email, password
-  `;
-  const values = [role, user_name, email, password];
+async function insert_user(client, role, user_name, email, password_hash) {
+  const { rows } = await client.query(`
+      INSERT INTO ${TABLE} (role, user_name, email, password)
+      VALUES ($1, $2, $3, $4)
+      RETURNING id, role
+    `, [role, user_name, email, password_hash]);
 
-  if (role === "student") {
-    // TODO create inside students table
-  } else {
-    // TODO create inside teachers table also
-  }
+  return rows[0];
+}
 
-  const result = await pool.query(query, values);
-  return result.rows[0];
+async function get_all_users() {
+  const { rows } = await pool.query(`
+    SELECT id, email, role, user_name
+    FROM ${TABLE}
+  `);
+  return rows;
 }
 
 module.exports = {
   create_users_profile,
+  insert_user,
+  get_all_users,
 };
