@@ -1,14 +1,11 @@
+/* users.route.js */
+
 const router = require("express").Router();
 
-const {
-  get,
-  insert
-} = require("../controllers/user.controller");
+const { get } = require("../controllers/user.controller");
+const async_handler = require("../utils/async_handler.util");
 
-/* GET users */
-router.get("/", get);
-
-/* POST users */
-router.post("/", insert);
+/* GET /api/users */
+router.get("/", async_handler(get));
 
 module.exports = router;

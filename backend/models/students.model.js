@@ -34,26 +34,32 @@ async function create_students_profile() {
     )
   `;
 
-  try {
-    await pool.query(query);
-    console.log(`[INFO] table ${TABLE} created successfully`)
-  }
-  catch (err) {
-    console.error(`[ERROR] create_${TABLE}_profile`, err.message);
-  }
+  await pool.query(query);
+  console.log(`[INFO] table ${TABLE} created successfully`)
 }
 
 async function insert_student(client, user_id) {
   const { rows } = await client.query(`
-      INSERT INTO ${TABLE} (user_id)
-      VALUES ($1)
-      RETURNING id
-    `, [user_id]);
+    INSERT INTO ${TABLE} (user_id)
+    VALUES ($1)
+    RETURNING id
+  `, [user_id]);
 
   return rows[0];
 }
 
+async function get_all_students() {
+  const { rows } = await pool.query(`
+    SELECT s.id, s.user_id, u.user_name, u.email, s.gpa, s.major
+    FROM ${TABLE} s
+    LEFT JOIN users u ON s.user_id = u.id
+  `);
+
+  return rows;
+}
+
 module.exports = {
   create_students_profile,
-  insert_student
+  insert_student,
+  get_all_students
 };

@@ -1,7 +1,8 @@
 /**
  * jwt.util.js
  *
- * Generate and verify JWT tokens.
+ * This file constains JSON web token related helper functions.
+ * Provides functions to create and verify token used for authentication.
  */
 const jwt = require("jsonwebtoken");
 const { JWT_SECRET, JWT_EXPIRE } = require("../constant.js");

@@ -36,13 +36,8 @@ async function create_teachers_profile() {
   `;
 
 
-  try {
-    await pool.query(query);
-    console.log(`[INFO] table ${TABLE} created successfully`)
-  }
-  catch (err) {
-    console.error(`[ERROR] create_${TABLE}_profile`, err.message);
-  }
+  await pool.query(query);
+  console.log(`[INFO] table ${TABLE} created successfully`)
 }
 
 async function insert_teacher(client, user_id, department, hire_date, specialization) {

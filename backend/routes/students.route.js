@@ -1,8 +1,11 @@
+/* students.route.js */
+
 const router = require("express").Router();
 
-const {
-  insert
-} = require("../controllers/students.controller.js");
+const { get_students } = require("../controllers/students.controller.js");
+const async_hander = require("../utils/async_handler.util.js");
 
-/* POST /api/students/ */
-router.post("/", insert);
+/* GET /api/students */
+router.get("/", async_hander(get_students))
+
+module.exports = router;

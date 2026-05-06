@@ -59,8 +59,19 @@ async function get_all_users() {
   return rows;
 }
 
+async function get_user_by_email(email) {
+  const { rows } = await pool.query(`
+    SELECT id, role, user_name, email, password_hash
+    FROM ${TABLE}
+    WHERE email = $1
+  `, [email]);
+
+  return rows[0] || null;
+}
+
 module.exports = {
   create_users_profile,
   insert_user,
   get_all_users,
+  get_user_by_email
 };
