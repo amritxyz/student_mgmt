@@ -5,7 +5,7 @@ import * as Yup from "yup";
 export default function Signup() {
   const initial_values = {
     user_name: "",
-    role: "",
+    role: "student",
     email: "",
     password: "",
   };

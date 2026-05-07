@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <>
       <Navbar />
-      <section className="flex w-full">
+      <section className="flex w-full bg-current/5">
         <div className="flex items-center w-[50%] justify-center h-screen">
           Student Management System
         </div>
