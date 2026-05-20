@@ -7,10 +7,10 @@ export default function AdminNavbar() {
   const [isOpen, setIsOpen] = useState(true);
   const [activeItem, setActiveItem] = useState('dashboard');
 
-  const { logout } = UseAuth();
-
   const navigate = useNavigate();
   const location = useLocation();
+
+  const { logout } = UseAuth();
 
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, link: "/dashboard" },

@@ -95,7 +95,7 @@ async function get_teachers(sort, order, search, limit, offset) {
 
 async function delete_teachers_by_id(id) {
   const { rows } = await pool.query(`
-    SELECT user_id FROM teachers WHERE id = $1
+    SELECT user_id FROM ${TABLE} WHERE id = $1
   `, [id]);
 
   if (!rows.length) {
@@ -109,7 +109,8 @@ async function delete_teachers_by_id(id) {
     `, [id]);
 
   await pool.query(`
-    DELETE FROM users WHERE id = $1
+    DELETE FROM ${TABLE_USERS}
+    WHERE id = $1
   `, [user_id]);
 
   return rows;

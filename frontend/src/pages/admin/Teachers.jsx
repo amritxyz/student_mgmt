@@ -5,6 +5,7 @@ import { ToastContainer, toast } from "react-toastify";
 
 export default function Teachers() {
   const [loading, set_loading] = React.useState(true);
+  const [show_all, set_show_all] = React.useState(false);
 
   const [data, set_data] = React.useState([]);
   const [page, set_page] = React.useState(1);
@@ -15,8 +16,11 @@ export default function Teachers() {
   React.useEffect(() => {
     async function fetch_teachers() {
       set_loading(true);
+      const url = show_all
+        ? `${api_url}/api/teachers/all`
+        : `${api_url}/api/teachers?page=${page}&search=${search}`
       try {
-        const res = await fetch(`${api_url}/api/teachers?page=${page}&search=${search}`, {
+        const res = await fetch(url, {
           method: "GET",
           headers: {
             "Content-Type": "application/json"
@@ -28,7 +32,7 @@ export default function Teachers() {
         }
 
         const json = await res.json();
-        set_data(json.data || []);
+        set_data(Array.isArray(json) ? json : json.data || []);
       } catch (err) {
         toast.error("Error fetching teachers.");
         console.error(err.message);
@@ -38,7 +42,7 @@ export default function Teachers() {
     }
 
     fetch_teachers();
-  }, [api_url, page, search]);
+  }, [api_url, page, search, show_all]);
 
   async function delete_teacher(id) {
     try {
@@ -48,7 +52,7 @@ export default function Teachers() {
 
       if (!res.ok) throw new Error("Delete failed");
 
-      toast.success("Successfully deleted teacher.")
+      toast.success(`Deleted teacher with id: ${id}.`);
 
       set_data((prev) =>
         prev.filter((t) => t.teacher_id !== id)
@@ -74,13 +78,25 @@ export default function Teachers() {
             This is Teachers component.
           </p>
 
-          <input
-            type="text"
-            placeholder="Search teachers..."
-            value={search}
-            onChange={(e) => set_search(e.target.value)}
-            className="mt-4 p-2 border rounded w-64"
-          />
+          <div className="mt-4 flex items-center gap-10">
+            <input
+              type="text"
+              placeholder="Search teachers..."
+              value={search}
+              onChange={(e) => set_search(e.target.value)}
+              className="p-2 border rounded w-64 ring-1 outline-0"
+            />
+
+            <button
+              onClick={() => {
+                set_show_all((prev) => !prev);
+                set_page(1);
+              }}
+              className="text-blue-900 hover:underline cursor-pointer"
+            >
+              {show_all ? "See less" : "See all"}
+            </button>
+          </div>
 
           {loading ? (
             <p>Loading...</p>
