@@ -1,9 +1,14 @@
+import { useEffect } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { toast, ToastContainer } from "react-toastify";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import * as Yup from "yup";
+import { UseAuth } from "../context/AuthContext.jsx";
 
 export default function Login() {
+  const { login } = UseAuth();
+  const navigate = useNavigate()
+
   const initial_values = {
     email: "",
     password: "",
@@ -20,30 +25,19 @@ export default function Login() {
   });
 
   async function handle_submit(values) {
-    const res = await fetch("http://localhost:5000/api/auth/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(values)
-    }).then(async (res) => {
-
-      const data = await res.json();
-
-      if (res.ok) {
-        localStorage.setItem("token", data.token);
-        toast.success("Login successful.");
-      } else {
-        toast.error(data.message);
-      }
-    }).catch(() => {
-      toast.error("Server error");
-    });
+    try {
+      const { success } = await login(values);
+      if (success) navigate("/dashboard", { replace: true });
+    } catch (err) {
+      console.log(err.message);
+    }
   }
 
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-50 to-slate-100 flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-white rounded-lg shadow-md p-8 border border-slate-200">
-        <h1 className="text-2xl font-bold text-slate-800 mb-2">Sign Up</h1>
-        <p className="text-slate-500 text-sm mb-6">Create your account</p>
+        <h1 className="text-2xl font-bold text-slate-800 mb-2">Sign In</h1>
+        <p className="text-slate-500 text-sm mb-6">Welcome back</p>
 
         <Formik
           initialValues={initial_values}

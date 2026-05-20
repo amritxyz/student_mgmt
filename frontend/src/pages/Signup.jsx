@@ -1,8 +1,11 @@
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import { toast, ToastContainer } from "react-toastify";
 import * as Yup from "yup";
+import { UseAuth } from "../context/AuthContext";
 
 export default function Signup() {
+  const { signup } = UseAuth();
+
   const initial_values = {
     user_name: "",
     role: "student",
@@ -26,25 +29,7 @@ export default function Signup() {
   });
 
   async function handle_submit(values) {
-    try {
-      const res = await fetch("http://localhost:5000/api/auth/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(values)
-      });
-
-      const data = await res.json();
-
-      if (res.ok) {
-        toast.success("Registration successful.");
-      } else {
-        toast.error(data.message);
-      }
-    } catch (err) {
-      toast.error("Server error");
-    }
+    signup(values);
   }
 
   return (
