@@ -16,8 +16,11 @@ async function register(req, res) {
   if (!role || !user_name || !email || !password)
     throw new app_error("All fields are required", 400);
 
-  if (!["student", "teacher"].includes(role))
+  if (!["student", "teacher", "admin"].includes(role))
     throw new app_error("Role must be student or teacher", 400);
+
+  if (password.length < 6)
+    throw new app_error("Password must be 6 characters long", 400);
 
   const client = req.db;
 
