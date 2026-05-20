@@ -50,9 +50,20 @@ async function insert_teacher(client, user_id, department, hire_date, specializa
 
 async function get_all_teachers() {
   const { rows } = await pool.query(`
-    SELECT id, user_id, department, hire_date, specialization, created_at
-    FROM ${TABLE}
-    `);
+    SELECT
+      t.id AS teacher_id,
+      t.user_id,
+      t.department,
+      t.hire_date,
+      t.specialization,
+      t.created_at,
+      u.user_name,
+      u.email,
+      u.role
+    FROM teachers t
+    JOIN users u ON u.id = t.user_id
+    WHERE u.role = 'teacher'
+  `);
 
   return rows;
 }
