@@ -16,9 +16,9 @@ export default function Students() {
   useEffect(() => {
     set_loading(true);
     async function fetch_students() {
-    const url = show_all
-      ? `${api_url}/api/students/all`
-      : `${api_url}/api/students?page=${page}&search=${search}`
+      const url = show_all
+        ? `${api_url}/api/students/all`
+        : `${api_url}/api/students?page=${page}&search=${search}`
       try {
         const res = await fetch(url, {
           method: "GET",
@@ -80,7 +80,7 @@ export default function Students() {
                 placeholder="Search students..."
                 value={search}
                 onChange={(e) => set_search(e.target.value)}
-                className="p-2 border rounded w-64"
+              className="p-2 border rounded w-64 ring-0 outline-1 outline-gray-400 focus:outline-gray-700"
               />
               <button
                 onClick={() => {
@@ -97,19 +97,24 @@ export default function Students() {
               <p>Loading...</p>
             ) : (
               <ul className="mt-4 space-y-2">
-                {students.map((s) => (
+                {students.map((s, index) => (
                   <li
                     key={s.id}
                     className="p-3 bg-white rounded shadow flex justify-between items-center"
                   >
-                    <div>
-                      <p className="font-semibold">
-                        {s.user_name}
-                      </p>
+                    <div className="gap-5 flex items-center font-semibold">
+                      <span>
+                        {index + 1}.
+                      </span>
+                      <div>
+                        <p className="font-semibold">
+                          {s.user_name}
+                        </p>
 
-                      <p className="text-sm text-slate-600">
-                        {s.email}
-                      </p>
+                        <p className="text-sm text-slate-600">
+                          {s.email}
+                        </p>
+                      </div>
                     </div>
 
                     <Trash

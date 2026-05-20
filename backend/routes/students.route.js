@@ -2,14 +2,14 @@
 
 const router = require("express").Router();
 
-const { get_paginated_students, get_non_paginated_students, delete_student } = require("../controllers/students.controller.js");
+const { get, get_all, delete_student } = require("../controllers/students.controller.js");
 const async_hander = require("../utils/async_handler.util.js");
 
 /* GET /api/students */
-router.get("/", async_hander(get_paginated_students))
+router.get("/", async_hander(get))
 
 /* GET /api/students/all */
-router.get("/all", async_hander(get_non_paginated_students));
+router.get("/all", async_hander(get_all));
 
 /* DELETE /api/students/:id */
 router.delete("/:id", async_hander(delete_student))

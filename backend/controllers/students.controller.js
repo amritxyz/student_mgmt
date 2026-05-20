@@ -5,7 +5,7 @@
 const { get_students, get_all_students, delete_student_with_id } = require("../models/students.model.js");
 const app_error = require("../utils/error.util.js");
 
-async function get_paginated_students(req, res) {
+async function get(req, res) {
   let { page = 1, limit = 10, search = "", sort = "created_at", order = "desc" } = req.query;
 
   page = Number(page);
@@ -31,7 +31,7 @@ async function get_paginated_students(req, res) {
   })
 }
 
-async function get_non_paginated_students(req, res) {
+async function get_all(req, res) {
   const user = await get_all_students();
   if (!user || user.length === 0)
     throw new app_error("Unable to fetch students", 500);
@@ -50,7 +50,7 @@ async function delete_student(req, res) {
 }
 
 module.exports = {
-  get_paginated_students,
-  get_non_paginated_students,
+  get,
+  get_all,
   delete_student
 };

@@ -5,7 +5,7 @@
 const { get_all_teachers, get_teachers, delete_teachers_by_id } = require("../models/teachers.model.js");
 const app_error = require("../utils/error.util.js");
 
-async function get(req, res, next) {
+async function get_all(req, res, next) {
   const data = await get_all_teachers();
 
   if (!data || data.length === 0)
@@ -20,7 +20,7 @@ async function delete_teacher(req, res, next) {
   return res.status(200).json({ message: "Teacher deleted successfully"});
 }
 
-async function get_teachers_paginated(req, res) {
+async function get(req, res) {
   try {
     const {
       page = 1,
@@ -53,6 +53,6 @@ async function get_teachers_paginated(req, res) {
 
 module.exports = {
   get,
-  get_teachers_paginated,
+  get_all,
   delete_teacher
 };

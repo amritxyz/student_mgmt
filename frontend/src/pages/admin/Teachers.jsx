@@ -84,7 +84,7 @@ export default function Teachers() {
               placeholder="Search teachers..."
               value={search}
               onChange={(e) => set_search(e.target.value)}
-              className="p-2 border rounded w-64 ring-1 outline-0"
+              className="p-2 border rounded w-64 ring-0 outline-1 outline-gray-400 focus:outline-gray-700"
             />
 
             <button
@@ -102,15 +102,25 @@ export default function Teachers() {
             <p>Loading...</p>
           ) : (
             <ul className="mt-4 space-y-2">
-              {data.map((t) => (
+              {data.map((t, index) => (
                 <li
                   key={t.teacher_id || t.id}
                   className="p-3 bg-white rounded shadow flex justify-between items-center"
                 >
-                  <div>
-                    <p className="font-semibold">{t.user_name}</p>
-                    <p className="text-sm text-slate-600">{t.email}</p>
-                  </div>
+                    <div className="gap-5 flex items-center font-semibold">
+                      <span>
+                        {index + 1}.
+                      </span>
+                      <div>
+                        <p className="font-semibold">
+                          {t.user_name}
+                        </p>
+
+                        <p className="text-sm text-slate-600">
+                          {t.email}
+                        </p>
+                      </div>
+                    </div>
 
                   <Trash
                     size={20}
