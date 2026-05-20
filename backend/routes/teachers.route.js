@@ -2,10 +2,13 @@
 
 const router = require("express").Router();
 
-const { get } = require("../controllers/teachers.controller.js");
+const { get, get_teachers_paginated, delete_teacher } = require("../controllers/teachers.controller.js");
 const async_handler = require("../utils/async_handler.util.js");
 
 /* POST /api/teachers/ */
-router.get("/", async_handler(get));
+router.get("/", async_handler(get_teachers_paginated));
+
+/* DELETE /api/teachers/ */
+router.delete("/:id", async_handler(delete_teacher));
 
 module.exports = router;

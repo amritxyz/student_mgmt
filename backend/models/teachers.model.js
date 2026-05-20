@@ -68,8 +68,57 @@ async function get_all_teachers() {
   return rows;
 }
 
+async function get_teachers(sort, order, search, limit, offset) {
+  const { rows } = await pool.query(
+    `
+    SELECT
+      t.id AS teacher_id,
+      t.user_id,
+      t.department,
+      t.hire_date,
+      t.specialization,
+      t.created_at,
+      u.user_name,
+      u.email,
+      u.role
+    FROM teachers t
+    JOIN users u ON u.id = t.user_id AND u.role = 'teacher'
+    WHERE u.user_name ILIKE $1
+    ORDER BY ${sort} ${order}
+    LIMIT $2 OFFSET $3
+    `,
+    [`%${search}%`, Number(limit), Number(offset)]
+  );
+
+  return rows;
+}
+
+async function delete_teachers_by_id(id) {
+  const { rows } = await pool.query(`
+    SELECT user_id FROM teachers WHERE id = $1
+  `, [id]);
+
+  if (!rows.length) {
+    return;
+  }
+  const user_id = rows[0].user_id;
+
+  await pool.query(`
+      DELETE FROM ${TABLE}
+      WHERE id = $1
+    `, [id]);
+
+  await pool.query(`
+    DELETE FROM users WHERE id = $1
+  `, [user_id]);
+
+  return rows;
+}
+
 module.exports = {
   create_teachers_profile,
   insert_teacher,
-  get_all_teachers
+  get_all_teachers,
+  get_teachers,
+  delete_teachers_by_id
 };
