@@ -16,6 +16,6 @@ const { create_teachers_profile } = require("./models/teachers.model.js");
   await create_teachers_profile()
 
   app.listen(PORT, () => {
-    console.log(`Running server on http://localhost:${PORT}`);
+    console.log(`Running server on http://127.0.0.1:${PORT}`);
   });
 })()

@@ -16,7 +16,7 @@ module.exports = {
   JWT_EXPIRE: process.env.JWT_EXPIRE || "24h",
 
   /* CORS */
-  CORS_ORIGIN: process.env.CORS_ORIGIN || "http://localhost:5173",
+  CORS_ORIGIN: process.env.CORS_ORIGIN || "http://localhost:3000",
 
   /* Database */
   DB_HOST: process.env.DB_HOST || "localhost",

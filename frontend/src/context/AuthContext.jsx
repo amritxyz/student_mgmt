@@ -86,7 +86,7 @@ export function AuthProvider({ children }) {
       const data = await res.json();
       if (!res.ok) {
         toast.error(data.message ?? "Login failed.");
-        return { success: false };
+        return { success: false, message: "Internal server error" };
       }
       localStorage.setItem("token", data.token);
       set_auth({ is_logged_in: true, user: decode_user(data.token) });
@@ -96,8 +96,8 @@ export function AuthProvider({ children }) {
         user: decode_user(data.token)
       };
     } catch (err) {
-      toast.error("Server error. Please try again.");
-      return { success: false };
+      toast.error("Internal server error");
+      return { success: false, message: err.message };
     }
   }
 

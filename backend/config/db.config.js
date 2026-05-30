@@ -1,3 +1,8 @@
+/**
+ * db.config.js
+ *
+ * This file manages pg's pool connection on database.
+ */
 const {
   DB_HOST,
   DB_PORT,

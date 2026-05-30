@@ -7,6 +7,8 @@ export default function Students() {
   const [search, set_search] = useState("");
   const [page, set_page] = useState(1);
   const [show_all, set_show_all] = useState(false);
+  const [show_approved, set_show_approved] = useState(false);
+  const [is_approved, set_is_approved] = useState(true);
 
   const [students, set_students] = useState([]);
   const [loading, set_loading] = useState(true);
@@ -17,8 +19,8 @@ export default function Students() {
     set_loading(true);
     async function fetch_students() {
       const url = show_all
-        ? `${api_url}/api/students/all`
-        : `${api_url}/api/students?page=${page}&search=${search}`
+        ? `${api_url}/api/users/student?is_approved=${is_approved}&search=${search}`
+        : `${api_url}/api/users/student?is_approved=${is_approved}&page=${page}&search=${search}`
       try {
         const res = await fetch(url, {
           method: "GET",
@@ -116,6 +118,9 @@ export default function Students() {
                         </p>
                       </div>
                     </div>
+                  <span>
+                  {s.is_approved ? "Approved" : "Not Approved"}
+                  </span>
 
                     <Trash
                       size={20}

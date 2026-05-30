@@ -65,6 +65,7 @@ async function get_students(search, offset, limit, sort, order) {
       s.user_id,
       u.user_name,
       u.email,
+      u.is_approved,
       s.gpa,
       s.major
     FROM ${TABLE} s
@@ -81,12 +82,25 @@ async function get_students(search, offset, limit, sort, order) {
   return rows;
 }
 
-async function get_all_students() {
+async function get_all_students(search, sort, order) {
+  const allowed_sort = sort.toLowerCase() === "created_at" ? "created_at" : "id";
+  const allowed_order = order.toUpperCase() === "DESC" ? "DESC" : "ASC";
+
   const { rows } = await pool.query(`
-    SELECT s.id, s.user_id, u.user_name, u.email, s.gpa, s.major
+     SELECT
+      s.id,
+      s.user_id,
+      u.user_name,
+      u.email,
+      u.is_approved,
+      s.gpa,
+      s.major
     FROM ${TABLE} s
-    LEFT JOIN users u ON s.user_id = u.id
-  `);
+    LEFT JOIN ${TABLE_USERS} u
+    ON s.user_id = u.id
+    WHERE u.user_name ILIKE $1
+    ORDER BY s.${allowed_sort} ${allowed_order};
+  `, [`%${search}%`]);
 
   return rows;
 }
@@ -95,7 +109,6 @@ async function delete_student_with_id(id) {
   const { rows } = await pool.query(`
     SELECT user_id FROM ${TABLE} WHERE id = $1
   `, [id]);
-  console.log(rows.user_id);
 
   if (!rows.length) {
     return null;
@@ -116,10 +129,21 @@ async function delete_student_with_id(id) {
   return rows;
 }
 
+async function update_student_by_id(id, gpa, major) {
+  const { rows } = await pool.query(`
+    UPDATE ${TABLE}
+    SET gpa = $1, major = $2
+    WHERE id = $3
+  `, [gpa, major, id]);
+
+  return rows;
+}
+
 module.exports = {
   create_students_profile,
   insert_student,
   get_students,
   get_all_students,
-  delete_student_with_id
+  delete_student_with_id,
+  update_student_by_id
 };

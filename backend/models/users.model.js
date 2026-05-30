@@ -13,6 +13,7 @@
  */
 
 const pool = require("../config/db.config.js");
+const app_error = require("../utils/error.util.js");
 
 const TABLE = "users"
 
@@ -69,9 +70,72 @@ async function get_user_by_email(email) {
   return rows[0] || null;
 }
 
+async function get_users(role, is_approved, search, limit, offset) {
+  const table =
+    role === "student"
+      ? "students"
+      : role === "teacher"
+        ? "teachers"
+        : null;
+
+  if (!table) {
+    throw new app_error("Invalid role", 401);
+  }
+
+  const { rows } = await pool.query(`
+    SELECT
+      u.id,
+      u.user_name,
+      u.email,
+      u.is_approved,
+      r.created_at,
+      r.user_id
+    FROM ${table} r
+    JOIN users u
+    ON u.id = r.user_id
+    WHERE u.is_approved = $1
+    AND u.user_name ILIKE $2
+    ORDER BY r.created_at DESC
+    LIMIT $3 OFFSET $4
+  `, [is_approved, `%${search}%`, Number(limit), offset]);
+
+  return rows;
+}
+
+async function get_unapproved_users(role) {
+  const rows = await pool.query(`
+    SELECT
+      u.id,
+      u.user_name,
+      u.email,
+      r.created_at,
+      r.user_id
+    FROM ${role}s r
+    JOIN users u
+    ON u.id = r.user_id
+    WHERE u.is_approved = false
+  `);
+
+  return rows;
+}
+
+async function handle_approve(id, role, is_approved) {
+  const { rows } = await pool.query(`
+    UPDATE ${TABLE}
+    SET is_approved = $1
+    WHERE id = $2 AND role = $3
+    RETURNING *
+  `, [is_approved, id, role]);
+
+  return rows;
+}
+
 module.exports = {
   create_users_profile,
   insert_user,
   get_all_users,
-  get_user_by_email
+  get_user_by_email,
+  get_users,
+  get_unapproved_users,
+  handle_approve
 };
