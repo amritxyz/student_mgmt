@@ -6,47 +6,83 @@ const {
   get_all_users,
   get_users,
   get_unapproved_users,
-  handle_approve
-} = require("../models/users.model.js");
+  handle_approve,
+} = require("../services/user.service");
 
 async function get(req, res, next) {
-  const users = await get_all_users();
-  return res.status(200).json(users);
+  try {
+    const users = await get_all_users();
+
+    return res.status(200).json(users);
+  } catch (err) {
+    next(err);
+  }
 }
 
 async function get_user_approved(req, res, next) {
-  const { role, } = req.params;
-  let { is_approved, search, page = 1, limit = 5, offset } = req.query;
-  offset = (page - 1) * limit;
+  try {
+    const { role } = req.params;
 
-  is_approved = is_approved === "true";
-  page = Number(page);
-  limit = Number(limit);
-  console.log(role, is_approved, search, limit, offset);
+    const page = Number(req.query.page ?? 1);
+    const limit = Number(req.query.limit ?? 5);
+    const offset = (page - 1) * limit;
 
-  const data = await get_users(role, is_approved, search, limit, offset);
+    const is_approved =
+      req.query.is_approved === "true";
 
-  return res.status(200).json(data);
+    const search =
+      req.query.search ?? "";
+
+    const data = await get_users(
+      role,
+      is_approved,
+      search,
+      limit,
+      offset
+    );
+
+    return res.status(200).json(data);
+  } catch (err) {
+    next(err);
+  }
 }
 
 async function get_user_unapproved(req, res, next) {
-  const { role } = req.params;
-  const data = await get_unapproved_users(role);
+  try {
+    const { role } = req.params;
 
-  return res.status(200).json(data);
+    const data = await get_unapproved_users(role);
+
+    return res.status(200).json(data);
+  } catch (err) {
+    next(err);
+  }
 }
 
 async function approve(req, res, next) {
-  const { id } = req.params;
-  const { role, is_approved } = req.body;
-  const data = await handle_approve(id, role, is_approved);
+  try {
+    const id = Number(req.params.id);
 
-  return res.status(200).json(data);
+    const {
+      role,
+      is_approved,
+    } = req.body;
+
+    const data = await handle_approve(
+      id,
+      role,
+      is_approved
+    );
+
+    return res.status(200).json(data);
+  } catch (err) {
+    next(err);
+  }
 }
 
 module.exports = {
   get,
   get_user_approved,
   get_user_unapproved,
-  approve
+  approve,
 };

@@ -3,19 +3,19 @@
  */
 
 const app = require("./index");
-const { PORT } = require("./constant");
+const sequelize = require("./config/db.config");
+const { PORT, DB_PORT } = require("./constant");
 
-/* Database */
-const { create_users_profile } = require("./models/users.model.js");
-const { create_students_profile } = require("./models/students.model.js");
-const { create_teachers_profile } = require("./models/teachers.model.js");
-
+/* Connect to the database */
 (async () => {
-  await create_users_profile()
-  await create_students_profile()
-  await create_teachers_profile()
-
-  app.listen(PORT, () => {
-    console.log(`Running server on http://127.0.0.1:${PORT}`);
-  });
+  try {
+    await sequelize.authenticate();
+    console.log(`Connection has been established at http://localhost:${DB_PORT}`);
+  } catch (err) {
+    console.error("Unable to connect to the database", err.message);
+  }
 })()
+
+app.listen(PORT, () => {
+  console.log(`Running server on http://localhost:${PORT}`);
+});

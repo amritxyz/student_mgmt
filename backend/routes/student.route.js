@@ -6,7 +6,7 @@ const {
   get, get_all,
   delete_student,
   update_student
-} = require("../controllers/students.controller.js");
+} = require("../controllers/student.controller.js");
 const async_hander = require("../utils/async_handler.util.js");
 
 /* GET /api/students */

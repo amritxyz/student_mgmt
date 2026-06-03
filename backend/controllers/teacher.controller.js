@@ -2,7 +2,11 @@
  * teachers.controller.js
  */
 
-const { get_all_teachers, get_teachers, delete_teachers_by_id } = require("../models/teachers.model.js");
+const {
+  get_all_teachers,
+  get_teachers,
+  delete_teachers_by_id
+} = require("../services/teacher.service");
 const app_error = require("../utils/error.util.js");
 
 async function get_all(req, res, next) {
@@ -17,7 +21,7 @@ async function get_all(req, res, next) {
 async function delete_teacher(req, res, next) {
   const { id } = req.params;
   await delete_teachers_by_id(id);
-  return res.status(200).json({ message: "Teacher deleted successfully"});
+  return res.status(200).json({ message: "Teacher deleted successfully" });
 }
 
 async function get(req, res) {

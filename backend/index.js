@@ -11,10 +11,10 @@ const { CORS_ORIGIN } = require("./constant");
 const error_handler = require("./middlewares/error.middleware");
 
 /* Routes */
-const user_route = require("./routes/users.route");
+const user_route = require("./routes/user.route");
 const auth_route = require("./routes/auth.route");
-const students_route = require("./routes/students.route")
-const teachers_route = require("./routes/teachers.route")
+const students_route = require("./routes/student.route")
+const teachers_route = require("./routes/teacher.route")
 
 const app = express();
 

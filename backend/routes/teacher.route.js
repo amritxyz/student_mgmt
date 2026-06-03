@@ -2,7 +2,7 @@
 
 const router = require("express").Router();
 
-const { get, get_all, delete_teacher } = require("../controllers/teachers.controller.js");
+const { get, get_all, delete_teacher } = require("../controllers/teacher.controller.js");
 const async_handler = require("../utils/async_handler.util.js");
 
 /* GET /api/teachers/ */

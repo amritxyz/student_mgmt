@@ -6,7 +6,7 @@ const {
   get_students, get_all_students,
   delete_student_with_id,
   update_student_by_id
-} = require("../models/students.model.js");
+} = require("../services/student.service.js");
 const app_error = require("../utils/error.util.js");
 
 async function get(req, res) {
