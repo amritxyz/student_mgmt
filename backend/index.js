@@ -11,10 +11,7 @@ const { CORS_ORIGIN } = require("./constant");
 const error_handler = require("./middlewares/error.middleware");
 
 /* Routes */
-const user_route = require("./routes/user.route");
-const auth_route = require("./routes/auth.route");
-const students_route = require("./routes/student.route")
-const teachers_route = require("./routes/teacher.route")
+const { routes } = require("./routes/");
 
 const app = express();
 
@@ -22,10 +19,10 @@ app.use(cors({ origin: CORS_ORIGIN, credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }))
 
-app.use("/api/users", user_route);
-app.use("/api/auth", auth_route);
-app.use("/api/students", students_route);
-app.use("/api/teachers", teachers_route);
+app.use("/api/users", routes.user);
+app.use("/api/auth", routes.auth);
+app.use("/api/students", routes.student);
+app.use("/api/teachers", routes.teacher);
 
 app.use((req, res) => {
   res.status(404).json({ message: "Route not found" });

@@ -2,23 +2,19 @@
 
 const router = require("express").Router();
 
-const {
-  get, get_all,
-  delete_student,
-  update_student
-} = require("../controllers/student.controller.js");
+const { student } = require("../controllers/")
 const async_hander = require("../utils/async_handler.util.js");
 
 /* GET /api/students */
-router.get("/", async_hander(get))
+router.get("/", async_hander(student.get))
 
 /* GET /api/students/all */
-router.get("/all", async_hander(get_all));
+router.get("/all", async_hander(student.get_all));
 
 /* DELETE /api/students/:id */
-router.delete("/:id", async_hander(delete_student))
+router.delete("/:id", async_hander(student.delete_student))
 
 /* PUT /api/students/:id */
-router.put("/:id", async_hander(update_student))
+router.put("/:id", async_hander(student.update_student))
 
 module.exports = router;
